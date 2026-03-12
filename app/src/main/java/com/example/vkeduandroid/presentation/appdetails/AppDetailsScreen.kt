@@ -1,4 +1,4 @@
-package com.example.vkeduandroid
+package com.example.vkeduandroid.presentation.appdetails
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.Column
@@ -20,10 +20,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.vkeduandroid.theme.VkEducationTheme
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
+import com.example.vkeduandroid.data.App
+import com.example.vkeduandroid.data.Category
+import com.example.vkeduandroid.R
+import com.example.vkeduandroid.presentation.theme.VkEducationTheme
 
 @Composable
 fun AppDetailsScreen(
+    navController: NavController,
     modifier: Modifier = Modifier,
 ) {
     val app = remember { getApp() }
@@ -36,8 +42,7 @@ fun AppDetailsScreen(
     Column(modifier) {
         Toolbar(
             onBackClick = {
-                // TODO: Открыть предыдущий экран через Jetpack Navigation
-                Toast.makeText(context, underDevelopmentText, Toast.LENGTH_SHORT).show()
+                navController.navigate("catalog")
             },
             onShareClick = {
                 Toast.makeText(context, underDevelopmentText, Toast.LENGTH_SHORT).show()
@@ -92,7 +97,7 @@ fun AppDetailsScreen(
 }
 
 // В будущем заменим этот метод на вызов API.
-private fun getApp(): App = App(
+fun getApp(): App = App(
     name = "Гильдия Героев: Экшен ММО РПГ",
     developer = "VK Play",
     category = Category.GAME,
@@ -112,8 +117,10 @@ private fun getApp(): App = App(
 @Preview
 @Composable
 private fun Preview() {
+    val navController = rememberNavController()
     VkEducationTheme {
         AppDetailsScreen(
+            navController,
             modifier = Modifier.fillMaxSize(),
         )
     }

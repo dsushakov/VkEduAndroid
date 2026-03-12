@@ -1,4 +1,4 @@
-package com.example.vkeduandroid
+package com.example.vkeduandroid.data
 
 data class App(
     val name: String,

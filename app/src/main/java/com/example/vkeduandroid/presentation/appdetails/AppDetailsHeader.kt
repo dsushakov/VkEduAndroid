@@ -1,4 +1,4 @@
-package com.example.vkeduandroid
+package com.example.vkeduandroid.presentation.appdetails
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -23,7 +23,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
-import com.example.vkeduandroid.theme.VkEducationTheme
+import com.example.vkeduandroid.data.App
+import com.example.vkeduandroid.data.Category
+import com.example.vkeduandroid.R
+import com.example.vkeduandroid.data.getCategoryText
+import com.example.vkeduandroid.presentation.theme.VkEducationTheme
 import kotlin.math.roundToInt
 
 @Composable
@@ -81,14 +85,6 @@ fun AppDetailsHeader(
             }
         }
     }
-}
-
-// Статичные строки, которые не приходят из бэкенда
-// нужно хранить в ресурсах (strings.xml).
-@Composable
-private fun getCategoryText(category: Category): String = when (category) {
-    Category.APP -> stringResource(R.string.category_app)
-    Category.GAME -> stringResource(R.string.category_game)
 }
 
 @Preview
