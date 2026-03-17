@@ -1,42 +1,98 @@
 package com.example.vkeduandroid.presentation.appscatalog
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
-import androidx.navigation.compose.rememberNavController
-import com.example.vkeduandroid.data.CatalogApp
-import com.example.vkeduandroid.data.Category
-import com.example.vkeduandroid.presentation.theme.VkEducationTheme
+import com.example.vkeduandroid.R
+import kotlinx.coroutines.flow.Flow
 
 @Composable
 fun AppCatalogScreen(navController: NavController) {
-    val apps = remember { List(10) { getCatalogApp() } }
 
-    Column (modifier = Modifier.background(MaterialTheme.colorScheme.primary).safeDrawingPadding()) {
-        AppCatalogHeader()
-        AppCatalogList(apps, { navController.navigate("details") })
+    val viewModel = viewModel<AppCatalogViewModel>()
+    val state by viewModel.state.collectAsState()
+    val events = viewModel.events
+
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    ObserveEvents(
+        events = events,
+        snackbarHostState = snackbarHostState,
+        navController
+    )
+    Scaffold(
+        snackbarHost = {
+            SnackbarHost(snackbarHostState)
+        },
+        modifier = Modifier.background(MaterialTheme.colorScheme.surface)
+    ) { contentPadding ->
+        when (val currentState = state) {
+            is AppCatalogState.Loading -> {
+                AppCatalogLoading(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .safeDrawingPadding()
+                        .padding(contentPadding),
+                )
+            }
+
+            is AppCatalogState.Error -> {
+                AppCatalogError(
+                    onRefreshClick = { viewModel.getAppList() },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .safeDrawingPadding()
+                        .padding(contentPadding),
+                )
+            }
+
+            is AppCatalogState.Content -> {
+                AppCatalogContent(
+                    content = currentState,
+                    onLogoClick = {
+                        viewModel.showUnderDevelopmentMessage()
+                    },
+                    onAppCardClick = {
+                        viewModel.navigateToDetails()
+                    },
+                )
+            }
+        }
     }
 }
 
-fun getCatalogApp(): CatalogApp = CatalogApp(
-    name = "Гильдия Героев: Экшен ММО РПГ",
-    category = Category.GAME,
-    iconUrl = "https://static.rustore.ru/imgproxy/APsbtHxkVa4MZ0DXjnIkSwFQ_KVIcqHK9o3gHY6pvOQ/preset:web_app_icon_62/plain/https://static.rustore.ru/apk/393868735/content/ICON/3f605e3e-f5b3-434c-af4d-77bc5f38820e.png@webp",
-    description = "Легендарный рейд героев в Фэнтези РПГ. Станьте героем гильдии и зразите мастера подземелья!"
-)
-
-@Preview
 @Composable
-private fun Preview() {
-    val navController = rememberNavController()
-    VkEducationTheme {
-        AppCatalogScreen(navController)
+private fun ObserveEvents(
+    events: Flow<AppCatalogEvent>,
+    snackbarHostState: SnackbarHostState,
+    navController: NavController
+) {
+    val underDevelopementText = stringResource(R.string.under_development)
+
+    LaunchedEffect(Unit) {
+        events.collect { event ->
+            when (event) {
+                is AppCatalogEvent.UnderDevelopment -> {
+                    snackbarHostState.showSnackbar(underDevelopementText)
+                }
+                is AppCatalogEvent.NavigateToAppDetails -> {
+                    navController.navigate("details")
+                }
+            }
+        }
     }
 }
-

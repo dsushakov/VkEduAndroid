@@ -26,9 +26,9 @@ import androidx.compose.ui.unit.dp
 import com.example.vkeduandroid.R
 
 @Composable
-fun AppCatalogHeader() {
+fun AppCatalogHeader(onLogoClick: () -> Unit) {
     val context = LocalContext.current
-    val underDevelopmentText = stringResource(R.string.under_developement)
+    val underDevelopmentText = stringResource(R.string.under_development)
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -40,7 +40,10 @@ fun AppCatalogHeader() {
         Icon(
             painter = painterResource(R.drawable.logo),
             contentDescription = null,
-            tint = Color.Unspecified
+            tint = Color.Unspecified,
+            modifier = Modifier.clickable{
+                onLogoClick()
+            }
         )
         Box(modifier = Modifier
             .clip(RoundedCornerShape(8.dp))
@@ -63,5 +66,5 @@ fun AppCatalogHeader() {
 @Preview
 @Composable
 private fun Preview() {
-    AppCatalogHeader()
+    AppCatalogHeader({})
 }

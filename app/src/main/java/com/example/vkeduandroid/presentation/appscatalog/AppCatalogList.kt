@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.vkeduandroid.data.CatalogApp
+import com.example.vkeduandroid.data.Category
 
 @Composable
 fun AppCatalogList(apps: List<CatalogApp>, onAppCardClick: () -> Unit) {
@@ -37,7 +38,14 @@ fun AppCatalogList(apps: List<CatalogApp>, onAppCardClick: () -> Unit) {
 @Preview
 @Composable
 private fun Preview() {
-    val apps = remember { List(10) { getCatalogApp() } }
+    val app = CatalogApp(
+        name = "Гильдия Героев: Экшен ММО РПГ",
+        category = Category.GAME,
+        iconUrl = "https://static.rustore.ru/imgproxy/APsbtHxkVa4MZ0DXjnIkSwFQ_KVIcqHK9o3gHY6pvOQ/preset:web_app_icon_62/plain/https://static.rustore.ru/apk/393868735/content/ICON/3f605e3e-f5b3-434c-af4d-77bc5f38820e.png@webp",
+        description = "Легендарный рейд героев в Фэнтези РПГ. Станьте героем гильдии и зразите мастера подземелья!"
+    )
+
+    val apps = remember { List(10) { app } }
 
     AppCatalogList(apps, {})
 }
