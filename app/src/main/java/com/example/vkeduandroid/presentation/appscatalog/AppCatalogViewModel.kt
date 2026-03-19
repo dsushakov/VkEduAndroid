@@ -2,17 +2,22 @@ package com.example.vkeduandroid.presentation.appscatalog
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.vkeduandroid.data.CatalogApp
+import com.example.vkeduandroid.data.appcatalog.AppCatalogRepoImpl
+import com.example.vkeduandroid.domain.appcatalog.GetCatalogAppUseCase
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.Channel.Factory.BUFFERED
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
-import kotlin.time.Duration.Companion.seconds
 
 class AppCatalogViewModel: ViewModel() {
+
+    private val getCatalogAppUseCase = GetCatalogAppUseCase(
+        // Подстановку реализации должен делать DI.
+        // Будет доработано в следующих лекциях.
+        appCatalogRepository = AppCatalogRepoImpl(),
+    )
     private val _state = MutableStateFlow<AppCatalogState>(AppCatalogState.Loading)
     val state = _state.asStateFlow()
 
@@ -40,20 +45,10 @@ class AppCatalogViewModel: ViewModel() {
             _state.value = AppCatalogState.Loading
 
             runCatching {
-                // Эмулируем загрузку с бэкенда
-                delay(2.seconds)
-
-                // В будущем заменим этот метод на вызов API.
-                val app = CatalogApp(
-                    name = "Гильдия Героев: Экшен ММО РПГ",
-                    category = com.example.vkeduandroid.data.Category.GAME,
-                    iconUrl = "https://static.rustore.ru/imgproxy/APsbtHxkVa4MZ0DXjnIkSwFQ_KVIcqHK9o3gHY6pvOQ/preset:web_app_icon_62/plain/https://static.rustore.ru/apk/393868735/content/ICON/3f605e3e-f5b3-434c-af4d-77bc5f38820e.png@webp",
-                    description = "Легендарный рейд героев в Фэнтези РПГ. Станьте героем гильдии и зразите мастера подземелья!"
-                )
-
+                val apps = getCatalogAppUseCase()
 
                 _state.value = AppCatalogState.Content(
-                    apps = List(10) { app }
+                    apps = apps
                 )
             }.onFailure {
                 _state.value = AppCatalogState.Error

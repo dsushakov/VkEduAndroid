@@ -1,7 +1,7 @@
 package com.example.vkeduandroid.presentation.appscatalog
 
 import androidx.compose.runtime.Immutable
-import com.example.vkeduandroid.data.CatalogApp
+import com.example.vkeduandroid.domain.appcatalog.CatalogApp
 
 @Immutable
 sealed interface AppCatalogState {

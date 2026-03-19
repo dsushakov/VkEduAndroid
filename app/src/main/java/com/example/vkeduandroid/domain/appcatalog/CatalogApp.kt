@@ -1,4 +1,6 @@
-package com.example.vkeduandroid.data
+package com.example.vkeduandroid.domain.appcatalog
+
+import com.example.vkeduandroid.domain.Category
 
 data class CatalogApp(
     val name: String,

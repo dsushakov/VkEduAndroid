@@ -14,8 +14,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.vkeduandroid.data.CatalogApp
-import com.example.vkeduandroid.data.Category
+import com.example.vkeduandroid.domain.Category
+import com.example.vkeduandroid.domain.appcatalog.CatalogApp
 
 @Composable
 fun AppCatalogList(apps: List<CatalogApp>, onAppCardClick: () -> Unit) {

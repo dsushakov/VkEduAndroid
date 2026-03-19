@@ -1,4 +1,6 @@
-package com.example.vkeduandroid.presentation.appdetails
+package com.example.vkeduandroid.domain.appdetails
+
+import com.example.vkeduandroid.domain.Category
 
 data class AppDetails(
     val name: String,

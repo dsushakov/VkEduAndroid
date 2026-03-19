@@ -17,13 +17,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.example.vkeduandroid.data.CatalogApp
-import com.example.vkeduandroid.data.Category
-import com.example.vkeduandroid.data.getCategoryText
+import com.example.vkeduandroid.R
+import com.example.vkeduandroid.domain.Category
+import com.example.vkeduandroid.domain.appcatalog.CatalogApp
 import com.example.vkeduandroid.presentation.theme.VkEducationTheme
 
 @Composable
@@ -56,6 +57,12 @@ fun AppCatalogCard(app: CatalogApp, onClick: () -> Unit) {
                 style = MaterialTheme.typography.bodyMedium, color = Color.Gray)
         }
     }
+}
+
+@Composable
+fun getCategoryText(category: Category): String = when (category) {
+    Category.APP -> stringResource(R.string.category_app)
+    Category.GAME -> stringResource(R.string.category_game)
 }
 
 @Preview

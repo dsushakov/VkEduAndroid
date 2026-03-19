@@ -1,6 +1,7 @@
 package com.example.vkeduandroid.presentation.appdetails
 
 import androidx.compose.runtime.Immutable
+import com.example.vkeduandroid.domain.appdetails.AppDetails
 
 @Immutable
 sealed interface AppDetailsState {
