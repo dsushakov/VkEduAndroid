@@ -15,7 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.example.vkeduandroid.R
 import kotlinx.coroutines.flow.Flow
@@ -23,7 +23,7 @@ import kotlinx.coroutines.flow.Flow
 @Composable
 fun AppCatalogScreen(navController: NavController) {
 
-    val viewModel = viewModel<AppCatalogViewModel>()
+    val viewModel = hiltViewModel<AppCatalogViewModel>()
     val state by viewModel.state.collectAsState()
     val events = viewModel.events
 

@@ -2,22 +2,20 @@ package com.example.vkeduandroid.presentation.appscatalog
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.vkeduandroid.data.appcatalog.AppCatalogRepoImpl
 import com.example.vkeduandroid.domain.appcatalog.GetCatalogAppUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.Channel.Factory.BUFFERED
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class AppCatalogViewModel: ViewModel() {
-
-    private val getCatalogAppUseCase = GetCatalogAppUseCase(
-        // Подстановку реализации должен делать DI.
-        // Будет доработано в следующих лекциях.
-        appCatalogRepository = AppCatalogRepoImpl(),
-    )
+@HiltViewModel
+class AppCatalogViewModel @Inject constructor(
+    private val getCatalogAppUseCase: GetCatalogAppUseCase
+) : ViewModel() {
     private val _state = MutableStateFlow<AppCatalogState>(AppCatalogState.Loading)
     val state = _state.asStateFlow()
 

@@ -26,6 +26,7 @@ import coil3.compose.AsyncImage
 import com.example.vkeduandroid.R
 import com.example.vkeduandroid.domain.Category
 import com.example.vkeduandroid.domain.appdetails.AppDetails
+import com.example.vkeduandroid.presentation.getCategoryText
 import com.example.vkeduandroid.presentation.theme.VkEducationTheme
 import kotlin.math.roundToInt
 
@@ -84,14 +85,6 @@ fun AppDetailsHeader(
             }
         }
     }
-}
-
-// Статичные строки, которые не приходят из бэкенда
-// нужно хранить в ресурсах (strings.xml).
-@Composable
-private fun getCategoryText(category: Category): String = when (category) {
-    Category.APP -> stringResource(R.string.category_app)
-    Category.GAME -> stringResource(R.string.category_game)
 }
 
 @Preview

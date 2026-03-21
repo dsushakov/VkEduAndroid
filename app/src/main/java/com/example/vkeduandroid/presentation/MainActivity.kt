@@ -1,4 +1,4 @@
-package com.example.vkeduandroid
+package com.example.vkeduandroid.presentation
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -10,7 +10,9 @@ import androidx.navigation.compose.rememberNavController
 import com.example.vkeduandroid.presentation.appdetails.AppDetailsScreen
 import com.example.vkeduandroid.presentation.appscatalog.AppCatalogScreen
 import com.example.vkeduandroid.presentation.theme.VkEducationTheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,10 +24,10 @@ class MainActivity : ComponentActivity() {
                     navController = navController,
                     startDestination = "catalog"
                 ) {
-                    composable ("catalog"){
+                    composable("catalog") {
                         AppCatalogScreen(navController)
                     }
-                    composable ("details") {
+                    composable("details") {
                         AppDetailsScreen(navController)
                     }
                 }

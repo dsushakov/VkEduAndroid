@@ -2,10 +2,12 @@ package com.example.vkeduandroid.data.appdetails
 
 import com.example.vkeduandroid.domain.appdetails.AppDetails
 import com.example.vkeduandroid.domain.appdetails.AppDetailsRepository
+import javax.inject.Inject
 
-class AppDetailsRepositorImpl : AppDetailsRepository {
-    private val appApi = AppApi()
-    private val mapper = AppDetailsMapper()
+class AppDetailsRepositoryImpl @Inject constructor(
+    private val appApi: AppApi,
+    private val mapper: AppDetailsMapper
+) : AppDetailsRepository {
 
     override suspend fun get(): AppDetails {
         val dto = appApi.get()
