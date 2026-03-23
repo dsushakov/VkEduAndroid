@@ -27,7 +27,7 @@ class MainActivity : ComponentActivity() {
                     composable("catalog") {
                         AppCatalogScreen(navController)
                     }
-                    composable("details") {
+                    composable("details/{appId}") {
                         AppDetailsScreen(navController)
                     }
                 }

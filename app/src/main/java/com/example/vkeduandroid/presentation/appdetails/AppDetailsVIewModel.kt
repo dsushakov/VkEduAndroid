@@ -1,5 +1,6 @@
 package com.example.vkeduandroid.presentation.appdetails
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.vkeduandroid.domain.appdetails.GetAppDetailsUseCase
@@ -15,8 +16,11 @@ import javax.inject.Inject
 
 @HiltViewModel
 class AppDetailsViewModel @Inject constructor(
-    private val getAppDetailsUseCase: GetAppDetailsUseCase,
+    savedStateHandle: SavedStateHandle,
+    private val getAppDetailsUseCase: GetAppDetailsUseCase
 ) : ViewModel() {
+
+    private val appId: String = savedStateHandle["appId"] ?: ""
 
     private val _state = MutableStateFlow<AppDetailsState>(AppDetailsState.Loading)
     val state = _state.asStateFlow()
@@ -55,7 +59,7 @@ class AppDetailsViewModel @Inject constructor(
             _state.value = AppDetailsState.Loading
 
             runCatching {
-                val appDetails = getAppDetailsUseCase()
+                val appDetails = getAppDetailsUseCase(appId)
 
                 _state.value = AppDetailsState.Content(
                     appDetails = appDetails,

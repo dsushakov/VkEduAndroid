@@ -32,9 +32,9 @@ class AppCatalogViewModel @Inject constructor(
         }
     }
 
-    fun navigateToDetails() {
+    fun navigateToDetails(id: String) {
         viewModelScope.launch {
-            _events.send(AppCatalogEvent.NavigateToAppDetails)
+            _events.send(AppCatalogEvent.NavigateToAppDetails(id))
         }
     }
 

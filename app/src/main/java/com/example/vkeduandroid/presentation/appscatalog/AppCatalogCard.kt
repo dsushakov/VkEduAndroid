@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -27,8 +28,8 @@ import com.example.vkeduandroid.presentation.getCategoryText
 import com.example.vkeduandroid.presentation.theme.VkEducationTheme
 
 @Composable
-fun AppCatalogCard(app: CatalogApp, onClick: () -> Unit) {
-    Row(modifier = Modifier.height(72.dp).clickable{ onClick() }) {
+fun AppCatalogCard(app: CatalogApp, onClick: (id: String) -> Unit) {
+    Row(modifier = Modifier.height(72.dp).fillMaxWidth().clickable{ onClick(app.id) }) {
         AsyncImage(
             model = app.iconUrl,
             contentDescription = null,
@@ -64,6 +65,7 @@ fun AppCatalogCard(app: CatalogApp, onClick: () -> Unit) {
 @Composable
 private fun AppCardPreview() {
     val app = CatalogApp(
+        id = "",
         name = "Гильдия Героев: Экшен ММО РПГ",
         category = Category.GAME,
         iconUrl = "https://static.rustore.ru/imgproxy/APsbtHxkVa4MZ0DXjnIkSwFQ_KVIcqHK9o3gHY6pvOQ/preset:web_app_icon_62/plain/https://static.rustore.ru/apk/393868735/content/ICON/3f605e3e-f5b3-434c-af4d-77bc5f38820e.png@webp",

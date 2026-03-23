@@ -66,8 +66,8 @@ fun AppCatalogScreen(navController: NavController) {
                     onLogoClick = {
                         viewModel.showUnderDevelopmentMessage()
                     },
-                    onAppCardClick = {
-                        viewModel.navigateToDetails()
+                    onAppCardClick = { id ->
+                        viewModel.navigateToDetails(id)
                     },
                 )
             }
@@ -90,7 +90,7 @@ private fun ObserveEvents(
                     snackbarHostState.showSnackbar(underDevelopementText)
                 }
                 is AppCatalogEvent.NavigateToAppDetails -> {
-                    navController.navigate("details")
+                    navController.navigate("details/${event.id}")
                 }
             }
         }
