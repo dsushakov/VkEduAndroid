@@ -91,6 +91,7 @@ fun AppDetailsHeader(
 @Composable
 private fun Preview() {
     val appDetails = AppDetails(
+        id = "",
         name = "Гильдия Героев: Экшен ММО РПГ",
         developer = "VK Play",
         category = Category.GAME,

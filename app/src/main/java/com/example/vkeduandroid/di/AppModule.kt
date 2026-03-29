@@ -1,10 +1,15 @@
 package com.example.vkeduandroid.di
 
+import android.app.Application
+import androidx.room.Room
 import com.example.vkeduandroid.data.AppApi
 import com.example.vkeduandroid.data.appcatalog.AppCatalogMapper
 import com.example.vkeduandroid.data.appcatalog.AppCatalogRepoImpl
 import com.example.vkeduandroid.data.appdetails.AppDetailsMapper
 import com.example.vkeduandroid.data.appdetails.AppDetailsRepositoryImpl
+import com.example.vkeduandroid.data.appdetails.local.AppDatabase
+import com.example.vkeduandroid.data.appdetails.local.AppDetailsDao
+import com.example.vkeduandroid.data.appdetails.local.AppDetailsEntityMapper
 import com.example.vkeduandroid.domain.appcatalog.AppCatalogRepository
 import com.example.vkeduandroid.domain.appcatalog.GetCatalogAppUseCase
 import com.example.vkeduandroid.domain.appdetails.AppDetailsRepository
@@ -47,14 +52,41 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideAppDetailsRepository(appApi: AppApi, mapper: AppDetailsMapper): AppDetailsRepository {
-        return AppDetailsRepositoryImpl(appApi, mapper)
+    fun provideAppDetailsRepository(
+        api: AppApi,
+        dao: AppDetailsDao,
+        mapper: AppDetailsMapper,
+        entityMapper: AppDetailsEntityMapper
+    ): AppDetailsRepository {
+        return AppDetailsRepositoryImpl(api, dao, mapper, entityMapper)
     }
 
     @Provides
     @Singleton
     fun provideGetAppDetailsUseCase(repository: AppDetailsRepository): GetAppDetailsUseCase {
         return GetAppDetailsUseCase(repository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideDatabase(app: Application): AppDatabase {
+        return Room.databaseBuilder(
+            app,
+            AppDatabase::class.java,
+            AppDatabase.DATABASE_NAME
+        ).build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideAppDetailsDao(database: AppDatabase): AppDetailsDao {
+        return database.appDetailsDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideAppDetailsEntityMapper(): AppDetailsEntityMapper {
+        return AppDetailsEntityMapper()
     }
 
     @Provides
