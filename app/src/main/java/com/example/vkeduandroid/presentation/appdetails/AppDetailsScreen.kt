@@ -66,6 +66,9 @@ fun AppDetailsScreen(navController: NavController) {
                     onBackClick = {
                         viewModel.navigateBack()
                     },
+                    onToggleWishlistClick = {
+                        viewModel.toggleWishlist()
+                    },
                     onShareClick = {
                         viewModel.showUnderDevelopmentMessage()
                     },

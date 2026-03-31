@@ -5,6 +5,6 @@ import kotlinx.coroutines.flow.Flow
 class GetAppDetailsUseCase(
     private val appDetailsRepository: AppDetailsRepository,
 ) {
-    suspend operator fun invoke(id: String): Flow<AppDetails> =
-        appDetailsRepository.get(id)
+    suspend fun getAppDetails(appId: String): Flow<AppDetails> =
+        appDetailsRepository.getAppDetails(appId)
 }
